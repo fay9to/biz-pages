@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<title>Демо сайта — услуги, цены, запись</title>
+<meta name="description" content="Страница для вашего бизнеса: услуги с ценами, адрес, запись в WhatsApp. Подставим ваши фото, цены и часы работы.">
+<meta property="og:title" content="Демо сайта — услуги, цены, запись">
+<meta property="og:description" content="Услуги с ценами, адрес и запись в WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f4ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f4ef;
+    --surface:#fffdf9;
+    --ink:#191512;
+    --ink-soft:#3b332b;
+    --muted:#6f665a;
+    --line:#e4ddd2;
+    --accent:#b4562e;
+    --accent-2:#8f421f;
+    --on-accent:#fff8f2;
+    --dark:#17130f;
+    --dark-soft:#221c16;
+    --radius:18px;
+    --wrap:1160px;
+    --font:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.06}
+  h2{font-size:clamp(28px,3.6vw,44px)}
+  h3{font-size:19px;letter-spacing:-.015em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+  .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .muted{color:var(--muted)}
+  .skip{
+    position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);
+    color:#fff;padding:10px 16px;border-radius:10px;
+  }
+  .skip:focus{left:12px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:13px 24px;border-radius:999px;border:1px solid transparent;
+    background:var(--accent);color:var(--on-accent);
+    font-weight:700;font-size:15px;letter-spacing:-.01em;
+    transition:transform .16s ease,background .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .btn:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 10px 24px -14px var(--accent)}
+  .btn:active{transform:translateY(0) scale(.985);box-shadow:none}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--surface);border-color:var(--ink);box-shadow:none}
+  .btn.small{min-height:40px;padding:8px 16px;font-size:13.5px}
+  .btn.on-dark{background:var(--on-accent);color:var(--dark)}
+  .btn.on-dark:hover{background:#fff}
+  .btn.ghost.on-dark{background:transparent;color:#f4ece2;border-color:#443a30}
+  .btn.ghost.on-dark:hover{border-color:#f4ece2;background:rgba(255,255,255,.05)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,244,239,.86);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{
+    width:42px;height:42px;flex:none;border-radius:13px;
+    background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.04em;
+  }
+  .brand b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+  .brand span{font-size:12.5px;color:var(--muted)}
+  nav{display:none;gap:26px}
+  nav a{font-size:14px;font-weight:600;color:var(--ink-soft);position:relative;padding:4px 0}
+  nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .22s ease;
+  }
+  nav a:hover::after{transform:scaleX(1)}
+  .head-cta{display:none}
+  @media(min-width:900px){
+    nav{display:flex}
+    .head-cta{display:inline-flex}
+    .brand b{max-width:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 60px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;gap:38px;align-items:start}
+  @media(min-width:960px){
+    .hero{padding:76px 0 76px}
+    .hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}
+  }
+  .hero h1{font-size:clamp(38px,6.4vw,72px);margin:16px 0 0;max-width:16ch;overflow-wrap:anywhere}
+  .hero .lead{margin-top:20px;font-size:clamp(16px,1.6vw,19px);color:var(--ink-soft);max-width:46ch}
+  .proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink-soft);
+  }
+  .pill .star{color:var(--accent)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  @media(max-width:520px){.hero-actions .btn{flex:1 1 100%}}
+
+  .hero-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:0 30px 60px -50px rgba(25,21,18,.55);
+  }
+  .hero-card h2{font-size:15px;letter-spacing:.02em;font-weight:800;margin-bottom:4px}
+  .hero-card .sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .mini{display:grid;gap:0}
+  .mini-row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    padding:13px 0;border-top:1px solid var(--line);
+  }
+  .mini-row .n{font-weight:600;font-size:15px}
+  .mini-row .p{font-weight:800;font-size:15px;white-space:nowrap}
+  .mini-row .t{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px}
+  .hero-card .btn{width:100%;margin-top:20px}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  @media(min-width:960px){section{padding:88px 0}}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;
+    flex-wrap:wrap;margin-bottom:34px}
+  .sec-head h2{margin-top:12px;max-width:22ch}
+  .sec-head p{color:var(--muted);font-size:14.5px;max-width:36ch}
+
+  /* services */
+  .svc-grid{display:grid;gap:14px}
+  @media(min-width:800px){.svc-grid{grid-template-columns:1fr 1fr;gap:16px}}
+  .svc{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .svc:hover{transform:translateY(-3px);border-color:var(--accent);
+    box-shadow:0 22px 40px -34px rgba(25,21,18,.6)}
+  .svc-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .svc .name{font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .svc .price{font-weight:800;font-size:19px;white-space:nowrap;color:var(--accent)}
+  .svc .note{font-size:14px;color:var(--muted)}
+  .svc-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+  .svc .time{font-size:13px;color:var(--muted);font-weight:600}
+
+  /* steps */
+  .steps{display:grid;gap:16px}
+  @media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:20px}}
+  .step{border-top:2px solid var(--ink);padding-top:18px}
+  .step .num{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.1em}
+  .step h3{margin:10px 0 8px}
+  .step p{font-size:14.5px;color:var(--muted)}
+
+  /* reviews band */
+  .band{background:var(--dark);color:#f4ece2;border-bottom:1px solid var(--dark)}
+  .band .eyebrow{color:#d9a578}
+  .band-grid{display:grid;gap:30px;align-items:center}
+  @media(min-width:900px){.band-grid{grid-template-columns:1fr auto;gap:48px}}
+  .score{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .score .big{font-size:clamp(56px,9vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1}
+  .score .of{font-size:15px;color:#a89a89}
+  .band p{color:#c6b8a6;max-width:44ch;margin-top:14px;font-size:15px}
+  .band .stars{color:#e8b07c;letter-spacing:.18em;font-size:19px;margin-top:14px}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa summary{
+    list-style:none;cursor:pointer;padding:20px 0;display:flex;gap:18px;
+    align-items:center;justify-content:space-between;font-weight:700;font-size:16.5px;
+    letter-spacing:-.015em;
+  }
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary .ic{
+    flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;font-size:18px;font-weight:500;color:var(--muted);
+    transition:transform .22s ease,background .22s ease,color .22s ease;
+  }
+  .qa[open] summary .ic{transform:rotate(45deg);background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .qa .a{padding:0 0 22px;color:var(--muted);font-size:15px;max-width:62ch}
+  .qa summary:hover{color:var(--accent)}
+
+  /* contacts */
+  .contact-grid{display:grid;gap:16px}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1.1fr .9fr;gap:20px}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{margin-bottom:16px}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:11px 0;
+    border-top:1px solid var(--line);font-size:15px}
+  .kv:first-of-type{border-top:0}
+  .kv .k{color:var(--muted);font-size:14px}
+  .kv a{font-weight:700;border-bottom:1px solid var(--line)}
+  .kv a:hover{border-color:var(--accent);color:var(--accent)}
+  .card .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .big-cta{
+    background:var(--accent);color:var(--on-accent);border-radius:var(--radius);
+    padding:30px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+  }
+  .big-cta h3{font-size:clamp(23px,2.6vw,30px);color:var(--on-accent)}
+  .big-cta p{color:rgba(255,248,242,.82);font-size:14.5px;max-width:34ch}
+  .big-cta .btn{background:var(--dark);color:#f7f4ef;align-self:flex-start}
+  .big-cta .btn:hover{background:#000}
+
+  footer{padding:36px 0 110px;font-size:13px;color:var(--muted)}
+  @media(min-width:900px){footer{padding-bottom:48px}}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+  .foot b{color:var(--ink);font-size:14px}
+  .draft{margin-top:16px;font-size:12px;line-height:1.6;max-width:74ch;color:#8c8172}
+
+  /* dock */
+  .dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:10px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(247,244,239,.94);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+  }
+  .dock .btn{flex:1}
+  @media(min-width:900px){.dock{display:none}}
+
+  /* modal */
+  .modal{
+    position:fixed;inset:0;z-index:90;display:none;
+    background:rgba(23,19,15,.55);backdrop-filter:blur(6px);
+    padding:18px;overflow-y:auto;
+  }
+  .modal.on{display:grid;place-items:center;animation:fade .2s ease}
+  .sheet{
+    width:min(470px,100%);background:var(--surface);border-radius:22px;
+    border:1px solid var(--line);padding:28px;
+    animation:pop .22s cubic-bezier(.2,.9,.3,1.1);
+  }
+  .sheet h3{font-size:24px;margin-bottom:8px}
+  .sheet p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .close{float:right;background:none;border:0;color:var(--muted);font-size:26px;line-height:1}
+  .close:hover{color:var(--ink)}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+  input,select{
+    width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit;min-height:48px;
+  }
+  input:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,86,46,.14)}
+  .sheet .btn{width:100%;margin-top:24px}
+  .err{color:#a83c17;font-size:13px;margin-top:9px;display:none}
+  .sent{color:#1e6b45;font-size:13.5px;margin-top:12px;display:none}
+
+  /* entrance */
+  [data-enter] > *{opacity:0;transform:translateY(18px);
+    animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards}
+  [data-enter] > *:nth-child(1){animation-delay:.05s}
+  [data-enter] > *:nth-child(2){animation-delay:.13s}
+  [data-enter] > *:nth-child(3){animation-delay:.21s}
+  [data-enter] > *:nth-child(4){animation-delay:.29s}
+  [data-enter] > *:nth-child(5){animation-delay:.37s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    [data-enter] > *{opacity:1;transform:none}
+  }
+  /* screenshot mode: deterministic frame, no motion, phone width */
+  .shot [data-enter] > *{opacity:1;transform:none;animation:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#services">К услугам и ценам</a>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="mark" id="mark">А</div>
+      <div>
+        <b id="h-name">Название</b>
+        <span id="h-city">—</span>
+      </div>
+    </div>
+    <nav aria-label="Разделы страницы">
+      <a href="#services">Цены</a>
+      <a href="#how">Как записаться</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="btn small head-cta" id="btn-head" type="button">Записаться</button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div data-enter>
+      <div class="eyebrow" id="hero-eyebrow">Автосервис</div>
+      <h1 id="hero-title">Название компании</h1>
+      <p class="lead" id="hero-lead">—</p>
+      <div class="proof">
+        <span class="pill"><span class="star">★</span> <span id="c-rating">—</span> <span class="muted">в 2ГИС</span></span>
+        <span class="pill" id="c-reviews-pill"><span id="c-reviews">—</span> <span class="muted" id="c-reviews-word">отзывов</span></span>
+        <span class="pill" id="c-city">—</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" id="btn-hero" type="button">Записаться в WhatsApp</button>
+        <a class="btn ghost" href="#services">Смотреть цены</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Популярные услуги">
+      <h2>Популярное и цены</h2>
+      <div class="sub">Сразу видно, сколько стоит визит</div>
+      <div class="mini" id="mini-list"></div>
+      <button class="btn" id="btn-card" type="button">Выбрать услугу</button>
+    </aside>
+  </div>
+</div>
+
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" id="svc-eyebrow">Прайс</div>
+        <h2 id="services-title">Услуги и цены</h2>
+      </div>
+      <p id="svc-note">Выбираете услугу — заявка уходит в WhatsApp, время подтверждаем в переписке.</p>
+    </div>
+    <div class="svc-grid" id="svc-list"></div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Запись</div>
+        <h2 id="how-title">Три шага, и вы записаны</h2>
+      </div>
+      <p>Без звонков и ожидания на линии: вся договорённость остаётся в переписке.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Выбираете услугу</h3>
+        <p>Нажимаете «Записаться» на нужной строке прайса — услуга и цена подставляются в заявку сами.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Пишете в WhatsApp</h3>
+        <p>Открывается чат с готовым текстом. Остаётся отправить и назвать удобное время.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Приходите к своему времени</h3>
+        <p>Время подтверждаем сообщением. Адрес и ориентиры — ниже на этой же странице.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="band" aria-labelledby="reviews-title">
+  <div class="wrap band-grid">
+    <div>
+      <div class="eyebrow">Отзывы</div>
+      <h2 id="reviews-title" style="margin-top:12px">Что говорят клиенты</h2>
+      <div class="score" style="margin-top:22px">
+        <span class="big" id="r-big">—</span>
+        <span class="of">из 5 · <span id="r-count">—</span> <span id="r-word">отзывов</span> в 2ГИС</span>
+      </div>
+      <div class="stars" id="r-stars" aria-hidden="true">★★★★★</div>
+      <p>Оценка и число отзывов — из открытой карточки компании в 2ГИС. Сами отзывы читайте там же, без нашей редакторской правки.</p>
+    </div>
+    <div>
+      <a class="btn on-dark" id="r-link" href="#" target="_blank" rel="noopener">Читать отзывы в 2ГИС</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Вопросы</div>
+        <h2 id="faq-title">Перед записью</h2>
+      </div>
+    </div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<section id="contacts" aria-labelledby="contacts-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Контакты</div>
+        <h2 id="contacts-title">Как нас найти</h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Адрес и связь</h3>
+        <div class="kv"><div class="k">Город</div><div id="i-city">—</div></div>
+        <div class="kv"><div class="k">Адрес</div><div id="i-addr">—</div></div>
+        <div class="kv"><div class="k">Телефон</div><div><a id="i-phone" href="#">—</a></div></div>
+        <div class="kv"><div class="k">Часы работы</div><div id="i-hours">Уточним при записи в WhatsApp</div></div>
+        <div class="row">
+          <a class="btn ghost small" id="i-2gis" href="#" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+          <a class="btn ghost small" id="i-tel" href="#">Позвонить</a>
+        </div>
+      </div>
+      <div class="big-cta">
+        <h3>Запишитесь сейчас — ответим в WhatsApp</h3>
+        <p>Расскажите, что нужно, и назовите удобное время. Подтвердим запись сообщением.</p>
+        <button class="btn" id="btn-contact" type="button">Написать в WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <b id="f-name">Название</b>
+      <span id="f-note">Запись в WhatsApp · услуги и цены на одной странице</span>
+    </div>
+    <div class="draft" id="f-draft">
+      Черновик страницы, собранный по открытой карточке 2ГИС: название, адрес,
+      рейтинг и число отзывов настоящие. Цены — примерные, ставим ваши; добавим
+      фотографии работ, часы работы и ваш домен.
+    </div>
+  </div>
+</footer>
+
+<div class="dock">
+  <button class="btn" id="dock-book" type="button">Записаться</button>
+  <a class="btn ghost" id="dock-tel" href="#">Позвонить</a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet">
+    <button class="close" id="m-close" type="button" aria-label="Закрыть">×</button>
+    <h3 id="m-title">Запись</h3>
+    <p id="m-sub">Заполните поля — откроется WhatsApp с готовым сообщением.</p>
+    <form id="book-form" autocomplete="on">
+      <label for="f-name-in">Имя</label>
+      <input id="f-name-in" name="name" required placeholder="Как к вам обращаться">
+      <label for="f-phone-in">Телефон</label>
+      <input id="f-phone-in" name="phone" required inputmode="tel" placeholder="+7 ___ ___ __ __">
+      <label for="f-svc-in">Услуга</label>
+      <select id="f-svc-in" name="service"></select>
+      <label for="f-time-in">Удобное время</label>
+      <input id="f-time-in" name="time" placeholder="Например: завтра после 16:00">
+      <div class="err" id="err">Проверьте номер: нужен российский мобильный, 11 цифр.</div>
+      <button class="btn" type="submit">Отправить в WhatsApp</button>
+      <div class="sent" id="sent">Сообщение подготовлено — нажмите «Отправить» в WhatsApp.</div>
+    </form>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const SHOPS = window.SHOPS || {};
+  const params = new URLSearchParams(location.search);
+  const KEY = params.get("id") || Object.keys(SHOPS)[0];
+  const shop = SHOPS[KEY];
+  const $ = (id) => document.getElementById(id);
+
+  if (params.get("shot")) {
+    document.documentElement.classList.add("shot");
+    document.documentElement.style.width = "430px";
+    document.body.style.width = "430px";
+    const dock = document.querySelector(".dock");
+    if (dock) dock.style.display = "none";
+  }
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n) => Number(n).toLocaleString("ru-RU") + " ₽";
+  const plural = (n, one, few, many) => {
+    const v = Math.abs(Number(n)) % 100;
+    const d = v % 10;
+    if (v > 10 && v < 20) return many;
+    if (d > 1 && d < 5) return few;
+    if (d === 1) return one;
+    return many;
+  };
+  const put = (id, text) => { const el = $(id); if (el && text) el.textContent = text; };
+
+  if (!shop) {
+    put("hero-title", "Страница не найдена");
+    put("hero-lead", "Проверьте ссылку: в ней должен быть параметр id.");
+    return;
+  }
+
+  // Per-trade accent; light grounds stay, only the brand colour moves.
+  if (shop.accent) {
+    document.documentElement.style.setProperty("--accent", shop.accent);
+    if (shop.accent2) document.documentElement.style.setProperty("--accent-2", shop.accent2);
+  }
+
+  const L = shop.labels || {};
+  const services = Array.isArray(shop.services) ? shop.services : [];
+  const waNumber = shop.wa || shop.phone || "";
+
+  document.title = shop.name + (shop.city ? " — " + shop.city : "");
+  put("h-name", shop.name);
+  put("h-city", shop.city || "");
+  put("mark", (shop.name.trim()[0] || "А").toUpperCase());
+  put("hero-eyebrow", [shop.kind, shop.city].filter(Boolean).join(" · "));
+  put("hero-title", shop.name);
+  put("hero-lead", shop.lead || shop.headline || "");
+  put("c-rating", shop.rating ? String(shop.rating).replace(".", ",") : "—");
+  put("c-reviews", shop.reviews || "0");
+  put("c-reviews-word", plural(shop.reviews, "отзыв", "отзыва", "отзывов"));
+  put("c-city", shop.city || "");
+  put("r-big", shop.rating ? String(shop.rating).replace(".", ",") : "—");
+  put("r-count", shop.reviews || "0");
+  put("r-word", plural(shop.reviews, "отзыв", "отзыва", "отзывов"));
+  put("i-city", shop.city || "—");
+  put("i-addr", shop.address || "—");
+  put("f-name", shop.name);
+  if (shop.hours) put("i-hours", shop.hours);
+
+  put("btn-head", L.cta_short || "Записаться");
+  put("btn-hero", L.cta || "Записаться в WhatsApp");
+  put("dock-book", L.cta_short || "Записаться");
+  put("m-title", L.modal_title || "Запись");
+  put("m-sub", L.modal_sub || "Заполните поля — откроется WhatsApp с готовым сообщением.");
+  put("svc-eyebrow", L.services_eyebrow || "Прайс");
+  put("svc-note", L.services_note || "Выбираете услугу — заявка уходит в WhatsApp, время подтверждаем в переписке.");
+  if (L.footer_note) put("f-note", L.footer_note);
+
+  const ratingNum = parseFloat(String(shop.rating).replace(",", ".")) || 0;
+  $("r-stars").textContent = "★★★★★".slice(0, Math.max(0, Math.min(5, Math.round(ratingNum)))) || "★";
+
+  const tel = $("i-phone");
+  tel.textContent = shop.pretty || ("+" + waNumber);
+  tel.href = "tel:+" + waNumber;
+  $("i-tel").href = "tel:+" + waNumber;
+  $("dock-tel").href = "tel:+" + waNumber;
+  if (shop.gis) { $("i-2gis").href = shop.gis; $("r-link").href = shop.gis; }
+  else { $("i-2gis").style.display = "none"; $("r-link").style.display = "none"; }
+
+  $("mini-list").innerHTML = services.slice(0, 3).map((s) => `
+    <div class="mini-row">
+      <div class="n">${esc(s.name)}<span class="t">${esc(s.time || "")}</span></div>
+      <div class="p">${money(s.price)}</div>
+    </div>`).join("") || '<div class="mini-row"><div class="n">Цены уточним в WhatsApp</div></div>';
+
+  $("svc-list").innerHTML = services.map((s, i) => `
+    <article class="svc">
+      <div class="svc-top">
+        <div class="name">${esc(s.name)}</div>
+        <div class="price">${money(s.price)}</div>
+      </div>
+      ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}
+      <div class="svc-bottom">
+        <span class="time">${esc(s.time || "")}</span>
+        <button class="btn small" type="button" data-book="${i}">Записаться</button>
+      </div>
+    </article>`).join("");
+
+  $("f-svc-in").innerHTML = services.map((s) =>
+    `<option value="${esc(s.name)}">${esc(s.name)} — ${money(s.price)}</option>`).join("");
+
+  const FAQ = [
+    ["Обязательно ли записываться заранее?",
+     "Запись нужна, чтобы вас ждали к конкретному времени, а не по живой очереди. Напишите в WhatsApp — подскажем ближайшие свободные окна."],
+    ["Как подтверждается запись?",
+     "Сообщением в WhatsApp. Вы отправляете заявку с этой страницы, мы отвечаем и фиксируем дату и время в переписке."],
+    ["Цены на странице окончательные?",
+     "Стоимость зависит от объёма работы, поэтому точную сумму называем до начала. Если что-то меняется по ходу — сначала согласуем с вами."],
+    ["Можно просто позвонить?",
+     "Да, телефон указан в разделе контактов. Но в WhatsApp удобнее: там остаются услуга, время и адрес, и ничего не придётся вспоминать."],
+  ];
+  $("faq-list").innerHTML = FAQ.map(([q, a], i) => `
+    <details class="qa"${i === 0 ? " open" : ""}>
+      <summary>${esc(q)}<span class="ic" aria-hidden="true">+</span></summary>
+      <div class="a">${esc(a)}</div>
+    </details>`).join("");
+
+  // ---- booking ----
+  const modal = $("modal");
+  let lastFocus = null;
+  function openBook(serviceIndex) {
+    if (typeof serviceIndex === "number" && services[serviceIndex]) {
+      $("f-svc-in").selectedIndex = serviceIndex;
+    }
+    lastFocus = document.activeElement;
+    modal.classList.add("on");
+    setTimeout(() => $("f-name-in").focus(), 60);
+  }
+  function closeBook() {
+    modal.classList.remove("on");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  ["btn-head", "btn-hero", "btn-card", "btn-contact", "dock-book"].forEach((id) => {
+    const el = $(id);
+    if (el) el.addEventListener("click", () => openBook());
+  });
+  $("svc-list").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-book]");
+    if (btn) openBook(Number(btn.dataset.book));
+  });
+  $("m-close").addEventListener("click", closeBook);
+  modal.addEventListener("click", (e) => { if (e.target.id === "modal") closeBook(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("on")) closeBook();
+  });
+
+  $("book-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const f = this.elements;
+    const digits = f.phone.value.replace(/\D/g, "");
+    if (digits.length !== 11) { $("err").style.display = "block"; return; }
+    $("err").style.display = "none";
+    const lines = [
+      "Заявка с сайта: " + shop.name,
+      "Имя: " + f.name.value.trim(),
+      "Телефон: " + f.phone.value.trim(),
+      "Услуга: " + f.service.value,
+    ];
+    if (f.time.value.trim()) lines.push("Удобное время: " + f.time.value.trim());
+    const url = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank", "noopener");
+    $("sent").style.display = "block";
+    setTimeout(() => { $("sent").style.display = "none"; closeBook(); }, 1800);
+  });
+})();
+</script>
+</body>
+</html>
